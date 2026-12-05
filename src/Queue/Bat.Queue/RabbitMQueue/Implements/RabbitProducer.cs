@@ -56,12 +56,7 @@ public class RabbitProducer(IRabbitService rabbitService) : IRabbitProducer, IAs
                 _channel = await _connection.CreateChannelAsync();
             }
 
-            await _channel.BasicPublishAsync(
-                    exchange: GetExchangeName(exchangeName),
-                    routingKey: routingKey,
-                    mandatory: mandatory,
-                    basicProperties: CreateProperties(headers),
-                    body: body);
+            await PublishAsync(_channel, GetExchangeName(exchangeName), routingKey, mandatory, CreateProperties(headers), body);
         }
         finally
         {
@@ -76,14 +71,34 @@ public class RabbitProducer(IRabbitService rabbitService) : IRabbitProducer, IAs
     {
         await using var channel = await connection.CreateChannelAsync();
 
-        await channel.BasicPublishAsync(
-                exchange: GetExchangeName(exchangeName),
-                routingKey: routingKey,
-                mandatory: mandatory,
-                basicProperties: CreateProperties(headers),
-                body: message.SerializeToJsonUtf8Bytes());
+        await PublishAsync(channel, GetExchangeName(exchangeName), routingKey, mandatory,
+            CreateProperties(headers), message.SerializeToJsonUtf8Bytes());
 
         return true;
+    }
+
+    private static ValueTask PublishAsync(IChannel channel, string exchange, string routingKey, bool mandatory,
+        BasicProperties properties, ReadOnlyMemory<byte> body)
+    {
+        var start = RabbitMetrics.Start();
+        return start is long timestamp
+            ? PublishMeasuredAsync(channel, exchange, routingKey, mandatory, properties, body, timestamp)
+            : channel.BasicPublishAsync(exchange, routingKey, mandatory, properties, body);
+
+        static async ValueTask PublishMeasuredAsync(IChannel channel, string exchange, string routingKey, bool mandatory,
+            BasicProperties properties, ReadOnlyMemory<byte> body, long timestamp)
+        {
+            var succeeded = false;
+            try
+            {
+                await channel.BasicPublishAsync(exchange, routingKey, mandatory, properties, body);
+                succeeded = true;
+            }
+            finally
+            {
+                RabbitMetrics.Record(timestamp, "publish", succeeded);
+            }
+        }
     }
 
 

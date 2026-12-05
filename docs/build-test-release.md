@@ -54,6 +54,7 @@ It needs no network, database, Redis or RabbitMQ:
 - `HttpTests.cs` — `HttpRequestTools` against an in-process Kestrel server (headers, cookies, timeouts, PUT form), `ClientInfo` probe user agents.
 - `ClientInfoTests.cs` — User-Agent detection (~80 real user agents: OS, browser, engine, device type, manufacturer/model), client hints, hostile input.
 - `SwaggerTests.cs` — real `swagger.json` from a local server with `AddBatSwagger` + all Bat Swagger filters (Bearer requirement, `Token` header, exclusions).
+- `TelemetryTests.cs` — HTTP traces and metrics, correlated logs, trace sampling and all three OTLP signals against an in-process receiver.
 - `PlatformTests.cs` — Bat.Di auto-registration in Microsoft DI and DryIoc (lifetimes, open generics), JWT create/validate (JWE), `AddBatHybridCache` (in-memory HybridCache), EF encryptor value converters (pinned ciphertext).
 - `Net11FeatureTests.cs` — HybridCache (Bat JSON in L2, two pods sharing L2, options/state/context overloads, 10.x call shapes, metrics,
   Redis registration without a server), zstd, JSON Lines, async validation (also through MVC), settings validators, AuthenticatedEncryption
@@ -69,8 +70,11 @@ Set `BAT_TEST_SQLSERVER` to a connection string for a test SQL Server instance, 
 The account needs permission to create and drop a database. `SqlServerBulkTests.cs` uses a uniquely named database and
 removes it after the test. It checks insert, update, upsert, read and delete through `EFBulkGenericRepo`. If the variable is
 unset, the test reports as skipped and all other tests run normally.
+The SQL Server telemetry test uses the same variable to check a command span and duration. Set `BAT_TEST_RABBITMQ`
+to an AMQP URI for a test broker to check publish/consume traces and duration metrics. That test declares a uniquely
+named auto-delete queue and exchange. Both telemetry tests report as skipped when their connection variable is unset.
 
-Other coverage gaps include the Redis provider/lock, HybridCache with a live Redis L2, RabbitMQ, Dapper against SQL Server,
+Other coverage gaps include the Redis provider/lock, HybridCache with a live Redis L2, Dapper against SQL Server,
 SQL CLR deployment, tag helpers and `RedisHealthCheck` against live Redis.
 
 Public API compatibility: before a release, compare every package with the previous version using Microsoft ApiCompat
@@ -86,7 +90,7 @@ across two service providers, Redis health checks, and publish/consume with a du
 `src/Test/Bat.Test` is **not** a test project; it is a published helper library for consumers' unit tests.
 
 ## Versioning
-- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.0.1`).
+- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.1.0`).
 - Major = .NET major (11). Patch for fixes/perf, minor for new APIs.
 - Any change → bump the version there (it applies to **all** packages) + entry in `CHANGELOG.md`.
 

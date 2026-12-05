@@ -69,6 +69,11 @@ Register with `app.UseMiddleware<T>()`. Typical order: buffering → exception h
   Brotli, gzip at `Fastest`; MIME types + `application/jsonl`, `application/x-ndjson`, `application/problem+json`, `image/svg+xml`.
   HTTPS compression is off by default (BREACH); skip it entirely when the ingress already compresses.
 
+## OpenTelemetry (11.1.0)
+
+`builder.AddBatOpenTelemetry()` registers HTTP and SQL Server traces and metrics, RabbitMQ traces, cache and queue metrics,
+correlated logs and OTLP export. See [OpenTelemetry in Bat](../telemetry.md) for API and Worker setup.
+
 ## Files
 `HttpFileOperation`: `GetPath(...)` (builds `wwwroot/<root>/<yyyy>/<M>/<d>/<id>/<name>_<ticks>.<ext>` with Persian date parts and creates the folder),
 `Save(byte[] | IFormFile, fullPath)`, `SaveWithPath`, `Delete`, `SaveLargeFile(LargeFileSaveModel)` (streams multipart sections

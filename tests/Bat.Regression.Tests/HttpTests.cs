@@ -20,7 +20,11 @@ public sealed class LocalServer : IAsyncLifetime
             accept = req.Headers.Accept.ToString(),
             cookie = req.Headers.Cookie.ToString()
         }));
-        App.MapGet("/slow", async () => { await Task.Delay(3000); return "ok"; });
+        App.MapGet("/slow", async (CancellationToken cancellationToken) =>
+        {
+            await Task.Delay(3000, cancellationToken);
+            return "ok";
+        });
         App.MapGet("/setcookie", (HttpResponse res) => { res.Cookies.Append("c", "1"); return "ok"; });
         App.MapPut("/form", async (HttpRequest req) => { var f = await req.ReadFormAsync(); return $"{req.Headers["X-T"]}|{f["a"]}"; });
         await App.StartAsync();

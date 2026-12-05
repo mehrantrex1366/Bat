@@ -6,7 +6,7 @@ the whole solution**: `docs/reference/<Package>.md` describes every package's pu
 
 ## What this repository is
 
-Bat is a set of NuGet libraries (all `net11.0`, C# latest, version `11.0.x`) that the owner's team uses as the
+Bat is a set of NuGet libraries (all `net11.0`, C# latest, version `11.x`) that the owner's team uses as the
 shared foundation of several internal products (CRM, payment gateway, link shortener, bulk messaging, ...).
 Those products are ASP.NET Core microservices (DDD, Clean/Onion), mostly hosted on **Kubernetes (Linux)**;
 the payment gateway runs on **Windows servers**. Code here therefore must work on both Linux and Windows,
@@ -20,7 +20,7 @@ than elegance.**
 | Bat.Cache | `src/Cache/Bat.Cache` | In-process `MemoryCacheProvider` (System.Runtime.Caching) | [docs/reference/Bat.Cache.md](docs/reference/Bat.Cache.md) |
 | Bat.Cache.Redis | `src/Cache/Bat.Cache.Redis` | Redis provider (StackExchange.Redis), distributed lock, HybridCache wrapper | [docs/reference/Bat.Cache.Redis.md](docs/reference/Bat.Cache.Redis.md) |
 | Bat.Http | `src/AspNetCore/Bat.Http` | Static HTTP client helpers, client/device info from User-Agent | [docs/reference/Bat.Http.md](docs/reference/Bat.Http.md) |
-| Bat.AspNetCore | `src/AspNetCore/Bat.AspNetCore` | JWT, authorization filter, middlewares, Swagger, CORS, file upload, tag helpers | [docs/reference/Bat.AspNetCore.md](docs/reference/Bat.AspNetCore.md) |
+| Bat.AspNetCore | `src/AspNetCore/Bat.AspNetCore` | JWT, authorization, middleware, Swagger, CORS, file upload, tag helpers, OpenTelemetry | [docs/reference/Bat.AspNetCore.md](docs/reference/Bat.AspNetCore.md) |
 | Bat.Di | `src/AspNetCore/Bat.Di` | Auto-registration by marker interface (MS DI, Autofac, DryIoc) | [docs/reference/Bat.Di.md](docs/reference/Bat.Di.md) |
 | Bat.EntityFrameworkCore | `src/DataAccess/Bat.EntityFrameworkCore` | `BatDbContext`, generic repository, paging, audit log, SaveChanges pipeline | [docs/reference/Bat.EntityFrameworkCore.md](docs/reference/Bat.EntityFrameworkCore.md) |
 | Bat.EntityFrameworkCore.Tools | `src/DataAccess/Bat.EntityFrameworkCore.Tools` | Bulk repo (EFCore.BulkExtensions), value converters, model-builder helpers | [docs/reference/Bat.EntityFrameworkCore.Tools.md](docs/reference/Bat.EntityFrameworkCore.Tools.md) |

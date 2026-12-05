@@ -11,6 +11,7 @@ rest of the solution.
 | [known-issues.md](known-issues.md) | Known bugs, security debt and design issues intentionally not changed yet |
 | [../CHANGELOG.md](../CHANGELOG.md) | What changed in each version and why |
 | [migration-to-11.md](migration-to-11.md) | Upgrading a consuming service from Bat 10.0.x to Bat 11 (.NET 11) |
+| [telemetry.md](telemetry.md) | Configure OpenTelemetry for a Bat API or Worker |
 | [../Specs/](../Specs/README.md) | Specs of structural changes (e.g. Central Package Management): requirements, design, verification, runbooks |
 
 ## Package reference

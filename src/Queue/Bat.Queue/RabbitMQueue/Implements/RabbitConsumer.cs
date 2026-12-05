@@ -32,10 +32,7 @@ public class RabbitConsumer(IRabbitService rabbitService) : IRabbitConsumer, IAs
         await _channel.QueueBindAsync(_queueName, _exchangeName, routingKey);
 
         var consumer = new AsyncEventingBasicConsumer(_channel);
-        consumer.ReceivedAsync += async (model, eventArgs) =>
-            {
-                await Task.Run(() => receiveEventAction.Invoke(Encoding.UTF8.GetString(eventArgs.Body.Span), eventArgs));
-            };
+        consumer.ReceivedAsync += (_, eventArgs) => Task.Run(() => HandleMessage(receiveEventAction, eventArgs));
 
         await _channel.BasicConsumeAsync(
                 consumer: consumer,
@@ -70,10 +67,7 @@ public class RabbitConsumer(IRabbitService rabbitService) : IRabbitConsumer, IAs
         await _channel.QueueBindAsync(_queueName, _exchangeName, routingKey);
 
         var consumer = new AsyncEventingBasicConsumer(_channel);
-        consumer.ReceivedAsync += async (model, eventArgs) =>
-        {
-            await Task.Run(() => receiveEventAction.Invoke(Encoding.UTF8.GetString(eventArgs.Body.Span), eventArgs));
-        };
+        consumer.ReceivedAsync += (_, eventArgs) => Task.Run(() => HandleMessage(receiveEventAction, eventArgs));
 
         await _channel.BasicConsumeAsync(
               consumer: consumer,
@@ -82,6 +76,21 @@ public class RabbitConsumer(IRabbitService rabbitService) : IRabbitConsumer, IAs
               consumerTag: consumerTag,
               arguments: arguments);
         await Task.CompletedTask;
+    }
+
+    private static void HandleMessage(Action<string, object> handler, BasicDeliverEventArgs eventArgs)
+    {
+        var start = RabbitMetrics.Start();
+        var succeeded = false;
+        try
+        {
+            handler(Encoding.UTF8.GetString(eventArgs.Body.Span), eventArgs);
+            succeeded = true;
+        }
+        finally
+        {
+            RabbitMetrics.Record(start, "process", succeeded);
+        }
     }
 
     // Null-safe: DisposeAsync used to throw NullReferenceException if Subscribe was never called.

@@ -19,11 +19,13 @@
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="OpenTelemetry.Exporter.InMemory" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\AspNetCore\Bat.Http\Bat.Http.csproj" />
     <ProjectReference Include="..\..\src\AspNetCore\Bat.AspNetCore\Bat.AspNetCore.csproj" />
     <ProjectReference Include="..\..\src\AspNetCore\Bat.Di\Bat.Di.csproj" />
+    <ProjectReference Include="..\..\src\Queue\Bat.Queue\Bat.Queue.csproj" />
     <ProjectReference Include="..\..\src\Cache\Bat.Cache\Bat.Cache.csproj" />
     <ProjectReference Include="..\..\src\Cache\Bat.Cache.Redis\Bat.Cache.Redis.csproj" />
     <ProjectReference Include="..\..\src\DataAccess\Bat.Dapper\Bat.Dapper.csproj" />

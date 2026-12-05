@@ -20,5 +20,12 @@
   The handler receives the UTF-8 body and the `BasicDeliverEventArgs` and runs via `Task.Run`.
   `DisposeAsync` closes the channel and the connection (also when the connection was passed in).
 
+## Telemetry
+
+RabbitMQ.Client emits publisher and subscriber spans. Starting with Bat 11.1.0 the `Bat.Queue` meter also publishes
+`bat.queue.rabbitmq.operation.duration` in seconds. Its `bat.queue.operation` tag is `publish` or `process`, and
+`bat.queue.result` is `success` or `error`. Publish duration covers the client publish call, and process duration
+covers the Bat message handler. Subscribe to the meter and span sources with [OpenTelemetry in Bat.AspNetCore](../telemetry.md).
+
 ## MSMQ
 `IMsmQueue` interface only (`Send<T>`, `Receive<T>`); Windows-only technology, no implementation in the package.

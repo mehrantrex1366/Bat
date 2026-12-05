@@ -2,6 +2,12 @@
 
 All packages share one version. Newest first.
 
+## 11.1.0 — OpenTelemetry (2026-12)
+
+- Added opt-in OpenTelemetry registration to `Bat.AspNetCore` for HTTP and SQL Server traces and metrics, RabbitMQ traces,
+  Bat cache metrics, correlated `ILogger` logs and OTLP export. See [OpenTelemetry in Bat](docs/telemetry.md).
+- `Bat.Queue` records publish and message-handler duration and outcome on the `Bat.Queue` meter when a listener subscribes.
+
 ## 11.0.1 — .NET 11 compatibility (2026-12)
 
 - `Bat.EntityFrameworkCore.Tools` now uses `EFCore.BulkExtensions.SqlServer` 11.0.0, built for EF Core 11.

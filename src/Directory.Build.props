@@ -9,7 +9,7 @@
 		Per-package values (Description, PackageTags, PackageReleaseNotes, Product, GeneratePackageOnBuild) stay in each csproj.
 	-->
 	<PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
-		<Version>11.0.1</Version>
+		<Version>11.1.0</Version>
 		<Authors>Mehran Norouzi</Authors>
 		<Company>Mehran Norouzi</Company>
 		<Copyright>© All rights reserved.</Copyright>

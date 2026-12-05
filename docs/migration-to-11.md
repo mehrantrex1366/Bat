@@ -74,7 +74,7 @@ Also: `IHybridCacheProvider.GetOrSetAsync(key, factory, expiration[, ct])` now c
 
 ## 5. Checklist
 - [ ] `net11.0` + .NET 11 SDK / runtime images / Hosting Bundle.
-- [ ] All Bat packages on 11.0.x; Microsoft packages on 11.0.x.
+- [ ] All Bat packages use the same 11.x version and Microsoft packages use 11.0.x.
 - [ ] Own Swagger filters compile; `swagger.json` opens; Bearer scheme registered if `BatSwaggerAuthorizeFilter` is used.
 - [ ] EF Core: tests pass, new migration snapshot generated, bulk operations verified on SQL Server.
 - [ ] Smoke test: authentication (JWT), Redis cache/lock, RabbitMQ publish/consume.
