@@ -2,6 +2,21 @@
 
 All packages share one version. Newest first.
 
+## 10.0.15 — Dependency maintenance (2026-12)
+
+- Uses the stable .NET SDK 10.0.404. Regression tests run on xUnit v3 4.0.4 with Microsoft.Testing.Platform.
+- Updated Dapper to 2.1.100, Microsoft.Data.SqlClient to 8.0.0, EFCore.BulkExtensions.SqlServer to 10.0.2,
+  EPPlus to 8.7.3, HybridCache to 10.11.1, RabbitMQ.Client to 7.3.0 and StackExchange.Redis to 3.5.0.
+- Bat.EntityFrameworkCore now declares the same SqlClient version as Bat.Dapper. The optional SQL Server regression test
+  exercises a parameterized Dapper query and all five bulk repository operations against a temporary database.
+
+### Behavior changes
+
+- SqlClient 8 shares the connection timeout budget between the pool wait and login. It also changes some TCP defaults and
+  removes support for SQL Server 2005. See the [SqlClient 8 release notes](https://github.com/dotnet/SqlClient/releases/tag/v8.0.0)
+  if your services use legacy connectivity settings or Azure Attestation.
+- Regression HTTP tests bypass proxies for loopback and cancel the slow test endpoint when the client disconnects.
+
 ## 10.0.14 — Bat.Http: User-Agent detection rewrite (2026-10)
 
 `ClientInfo` user-agent parsing was rewritten (`src/AspNetCore/Bat.Http/HttpRequestTools/UserAgentParser.cs`, internal).

@@ -2,6 +2,9 @@
 
 `src/AspNetCore/Bat.Di` · namespace `Bat.Di` · depends on Bat.Core, Autofac.Extensions.DependencyInjection, DryIoc.
 
+The .NET 10 branch keeps DryIoc's Microsoft DI adapter at 8.0.0-preview-04. The stable 8.0.0 depends on the .NET 11
+line of Microsoft.Extensions.DependencyInjection.Abstractions when targeting .NET 10.
+
 Auto-registers classes that implement Bat.Core marker interfaces:
 
 | Container | Methods |

@@ -2,6 +2,9 @@
 
 `src/DataAccess/Bat.Dapper` · namespace `Bat.Dapper` · depends on Bat.Core, Dapper, Microsoft.Data.SqlClient.
 
+Bat 10.0.15 uses SqlClient 8. See the [upstream release notes](https://github.com/dotnet/SqlClient/releases/tag/v8.0.0) for
+changes to connection defaults and legacy SQL Server support.
+
 - `DapperExtension` (on `SqlConnection`): `ExecuteQuerySingleAsync<T>`, `ExecuteQueryAsync<T>`, `ExecuteQueryCommandAsync` (→ affected > 0),
   `ExecuteProcedure<T>` / `ExecuteProcedureAsync<T>` (first row), `ExecuteProcedureList(Async)<T>`, `ExecuteProcedureCommandAsync`,
   `ExecuteQueryMultipleAsync` (`GridReader`), `ExecuteQueryWithNavigation<T1,T2,TResult>` (multi-mapping, **unbuffered**, `splitOn = "Id"`).

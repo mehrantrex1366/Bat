@@ -36,11 +36,12 @@ Dependency graph and cross-cutting design: [docs/architecture.md](docs/architect
 
 ```bash
 dotnet build Bat.NoSql.slnf -c Release -p:GeneratePackageOnBuild=false   # everything except the SQL CLR project
-dotnet test  Bat.NoSql.slnf                                              # regression tests (local only, no network/DB needed)
+dotnet test  Bat.NoSql.slnf -c Release -p:GeneratePackageOnBuild=false  # regression tests (SQL Server integration is opt-in)
 ```
 
 - `Bat.sln` also contains `Bat.SqlClrAssembly.sqlproj`, which only builds in Visual Studio on Windows (SSDT).
   `dotnet build Bat.sln` fails on that project by design — use `Bat.NoSql.slnf`.
+- Requires the .NET 10 SDK selected by `global.json`. `dotnet test` uses Microsoft.Testing.Platform.
 - Several projects have `GeneratePackageOnBuild=true`; pass `-p:GeneratePackageOnBuild=false` unless you want `.nupkg` files.
 - The build must stay at **0 errors and 0 warnings** (including `NU1903` vulnerability warnings).
 - Never run `git clean -x` in a working copy you don't own: it deletes untracked work (docs, new files) and local settings.
