@@ -3,6 +3,7 @@ using Bat.AspNetCore;
 using Bat.Cache.Hybrid;
 using Bat.Di;
 using Bat.EntityFrameworkCore.Tools;
+using DryIoc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 
@@ -50,6 +51,26 @@ public class DiTests
         using var provider = Build();
         Assert.Equal(typeof(int), provider.GetRequiredService<ISampleGenericRepo<int>>().Item);
         Assert.Equal(typeof(string), provider.GetRequiredService<ISampleGenericRepo<string>>().Item);
+    }
+
+    [Fact]
+    public void DryIoc_RegistersLifetimesAndOpenGenerics()
+    {
+        using var container = new Container();
+        var assembly = typeof(DiTests).Assembly;
+        container.AddBatDryIocDynamicScoped(assembly);
+        container.AddBatDryIocDynamicSingleton(assembly);
+        container.AddBatDryIocDynamicTransient(assembly);
+
+        using var scope = container.OpenScope();
+        using var other = container.OpenScope();
+        Assert.Same(scope.Resolve<ISampleScopedService>(), scope.Resolve<ISampleScopedService>());
+        Assert.NotSame(scope.Resolve<ISampleScopedService>(), other.Resolve<ISampleScopedService>());
+        Assert.Same(scope.Resolve<ISampleSingletonService>(), other.Resolve<ISampleSingletonService>());
+
+        var repo = scope.Resolve<ISampleGenericRepo<string>>();
+        Assert.Equal(typeof(string), repo.Item);
+        Assert.NotSame(repo, scope.Resolve<ISampleGenericRepo<string>>());
     }
 
     [Fact]

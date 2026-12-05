@@ -2,6 +2,12 @@
 
 All packages share one version. Newest first.
 
+## 11.0.1 — .NET 11 compatibility (2026-12)
+
+- `Bat.EntityFrameworkCore.Tools` now uses `EFCore.BulkExtensions.SqlServer` 11.0.0, built for EF Core 11.
+- `Bat.Di` uses the stable `DryIoc.Microsoft.DependencyInjection` 8.0.0, resolving the `NU5104` pack warning.
+- Added an opt-in SQL Server regression test for bulk insert, update, upsert, read and delete.
+
 ## 11.0.0 — .NET 11 (2026-11)
 
 All packages now target **`net11.0`** (was `net10.0`) and require the .NET 11 SDK / runtime. Every public type and member of 10.0.14

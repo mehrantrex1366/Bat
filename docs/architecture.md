@@ -18,7 +18,7 @@ Bat.SqlClrAssembly (.NET Framework, standalone; contains its own copies of Persi
 Every package depends on **Bat.Core**. A change in Bat.Core ships to every consumer, which is why all packages share
 one version number (see [build-test-release.md](build-test-release.md)).
 
-## Third-party dependencies (as of 11.0.0)
+## Third-party dependencies (as of 11.0.1)
 
 All packages target `net11.0`. Exact versions: `Directory.Packages.props`. Microsoft packages (EF Core, ASP.NET Core, Microsoft.Extensions.*)
 stay on the latest `11.0.x` servicing release.
@@ -33,7 +33,7 @@ stay on the latest `11.0.x` servicing release.
 | Bat.AspNetCore | `Microsoft.NET.Sdk.Web`, JwtBearer, Swashbuckle 11 (Microsoft.OpenApi 3.x comes transitively; its types are part of the public API) |
 | Bat.Di | Autofac.Extensions.DependencyInjection, DryIoc.Microsoft.DependencyInjection |
 | Bat.EntityFrameworkCore | EF Core 11 + SqlServer provider |
-| Bat.EntityFrameworkCore.Tools | EFCore.BulkExtensions.SqlServer 10.x (no EF Core 11 build yet, see known issues) |
+| Bat.EntityFrameworkCore.Tools | EFCore.BulkExtensions.SqlServer 11.x |
 | Bat.Dapper | Dapper, Microsoft.Data.SqlClient |
 | Bat.Queue | RabbitMQ.Client 7, Experimental.System.Messaging (MSMQ, Windows only) |
 | Bat.Test | Moq, NSubstitute, AutoFixture.AutoMoq, AutoBogus, MockQueryable |

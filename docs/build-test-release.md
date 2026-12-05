@@ -12,13 +12,20 @@ dotnet build Bat.NoSql.slnf -c Release -p:GeneratePackageOnBuild=false
 `Bat.NoSql.slnf` = every project in `Bat.sln` except the SQL CLR project. Building `Bat.sln` with the dotnet CLI fails
 on that project (`MSB4278 ... SSDT ... targets`) — expected. If you add a project to `Bat.sln`, add it to `Bat.NoSql.slnf` too.
 
+To build the full solution, including the SQL CLR DLL and DACPAC, open `Bat.sln` in Visual Studio with SSDT or run this in the
+Visual Studio Developer Command Prompt on Windows:
+
+```cmd
+MSBuild.exe Bat.sln /restore /m /p:Configuration=Release /p:GeneratePackageOnBuild=false
+```
+
 Single project: `dotnet build src/Core/Bat.Core/Bat.Core.csproj -c Release -p:GeneratePackageOnBuild=false`.
 
 Expected result: 0 warnings, 0 errors. There are no security pins at the moment (10.0.14 removed them: the parent packages
 now bring patched versions). Don't reference packages that the shared framework already contains: the SDK reports them
 as `NU1510` (11.0.0 removed `System.ComponentModel.Annotations` and `Microsoft.Extensions.Options` for that reason). If a new `NU1903` warning appears, pin the patched version in the "Security pins" section of
 `Directory.Packages.props` (see [runbook](../Specs/central-package-management/runbook.md)), and check
-`dotnet list Bat.NoSql.slnf package --vulnerable --include-transitive` after every upgrade.
+`dotnet package list --project Bat.NoSql.slnf --vulnerable --include-transitive` after every upgrade.
 
 ## Build files (Central Package Management)
 | File | Holds |
@@ -47,7 +54,7 @@ It needs no network, database, Redis or RabbitMQ:
 - `HttpTests.cs` — `HttpRequestTools` against an in-process Kestrel server (headers, cookies, timeouts, PUT form), `ClientInfo` probe user agents.
 - `ClientInfoTests.cs` — User-Agent detection (~80 real user agents: OS, browser, engine, device type, manufacturer/model), client hints, hostile input.
 - `SwaggerTests.cs` — real `swagger.json` from a local server with `AddBatSwagger` + all Bat Swagger filters (Bearer requirement, `Token` header, exclusions).
-- `PlatformTests.cs` — Bat.Di auto-registration (lifetimes, open generics), JWT create/validate (JWE), `AddBatHybridCache` (in-memory HybridCache), EF encryptor value converters (pinned ciphertext).
+- `PlatformTests.cs` — Bat.Di auto-registration in Microsoft DI and DryIoc (lifetimes, open generics), JWT create/validate (JWE), `AddBatHybridCache` (in-memory HybridCache), EF encryptor value converters (pinned ciphertext).
 - `Net11FeatureTests.cs` — HybridCache (Bat JSON in L2, two pods sharing L2, options/state/context overloads, 10.x call shapes, metrics,
   Redis registration without a server), zstd, JSON Lines, async validation (also through MVC), settings validators, AuthenticatedEncryption
   (incl. RFC 3394 vector), X25519, ProcessTools, health probes (short-circuit, live vs ready) and zstd response compression.
@@ -56,8 +63,15 @@ It needs no network, database, Redis or RabbitMQ:
 `HttpTests.cs` and `SwaggerTests.cs` call `http://127.0.0.1`; `TestSetup.cs` makes loopback bypass any configured proxy
 (before 11.0.0 you had to add `localhost,127.0.0.1` to `NO_PROXY`).
 
-Not covered by automated tests (need infrastructure): Redis provider/lock, HybridCache with a Redis L2, RabbitMQ, SQL Server specifics
-(incl. EFCore.BulkExtensions), tag helpers, `RedisHealthCheck` and `AddBatHybridCacheWithRedis` against a live Redis.
+### SQL Server integration test
+
+Set `BAT_TEST_SQLSERVER` to a connection string for a test SQL Server instance, then run the same `dotnet test` command.
+The account needs permission to create and drop a database. `SqlServerBulkTests.cs` uses a uniquely named database and
+removes it after the test. It checks insert, update, upsert, read and delete through `EFBulkGenericRepo`. If the variable is
+unset, the test reports as skipped and all other tests run normally.
+
+Other coverage gaps include the Redis provider/lock, HybridCache with a live Redis L2, RabbitMQ, Dapper against SQL Server,
+SQL CLR deployment, tag helpers and `RedisHealthCheck` against live Redis.
 
 Public API compatibility: before a release, compare every package with the previous version using Microsoft ApiCompat
 (`dotnet tool install Microsoft.DotNet.ApiCompat.Tool`, then `apicompat -l old/Bat.X.dll -r new/Bat.X.dll` with
@@ -66,11 +80,13 @@ Public API compatibility: before a release, compare every package with the previ
 For 10.0.1 and 10.0.2 the Redis provider + distributed lock were verified manually against a local `redis-server`, and the RabbitMQ
 producer/consumer against a local `rabbitmq-server` (200 concurrent publishes over one connection). Do the same when you
 change those parts and describe what you verified.
+For 11.0.1 a consumer of the built packages verified Redis reads and writes, lock acquisition and release, HybridCache L2
+across two service providers, Redis health checks, and publish/consume with a durable queue on RabbitMQ 4.3.
 
 `src/Test/Bat.Test` is **not** a test project; it is a published helper library for consumers' unit tests.
 
 ## Versioning
-- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.0.0`).
+- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.0.1`).
 - Major = .NET major (11). Patch for fixes/perf, minor for new APIs.
 - Any change → bump the version there (it applies to **all** packages) + entry in `CHANGELOG.md`.
 
@@ -82,7 +98,6 @@ This produces 12 packages (`.nupkg` + `.snupkg` each): every `src/**` project ex
 Packages include `Bat.png` and the package `readme.md` (`PackageReadmeFile`) when the project has them; `Bat.Queue` has no
 readme and `Bat.Test` has no icon. `ContinuousIntegrationBuild=true` makes the build deterministic (normalized source paths)
 for Source Link; don't set it for local debugging builds. Pack from a pushed commit: Source Link points at the current commit.
-Expected pack warning: `NU5104` on Bat.Di (depends on the prerelease `DryIoc.Microsoft.DependencyInjection`, the only published version).
 Publishing (NuGet feed and API key) is done by the owner; agents must not publish packages.
 Publish only the `.nupkg` files produced by this command. Don't build packages by hand (e.g. NuGet Package Explorer
 or an old `.nuspec`): 10.0.12 was published that way with the 10.0.2 DLLs and stale dependencies

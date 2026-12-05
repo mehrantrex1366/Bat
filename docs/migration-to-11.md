@@ -1,6 +1,6 @@
 # Migrating a service from Bat 10.0.x to Bat 11
 
-Bat 11.0.0 targets **.NET 11** (`net11.0`) only. A service that references Bat 11 must target `net11.0` too.
+Bat 11 targets **.NET 11** (`net11.0`) only. A service that references Bat 11 must target `net11.0` too.
 Update **all** Bat packages to the same version at once (see [build-test-release.md](build-test-release.md#after-releasing)).
 
 ## 1. Project
@@ -38,8 +38,9 @@ services.AddBatSwagger(o =>
 
 ### EF Core 11 (Bat.EntityFrameworkCore, Bat.EntityFrameworkCore.Tools)
 Read Microsoft's "Breaking changes in EF Core 11" page and run your own data-access tests.
-`EFCore.BulkExtensions.SqlServer` has no EF Core 11 build yet: Bat 11 keeps 10.0.1. Test bulk insert/update/delete/read
-(`EFBulkGenericRepo`) against a real SQL Server before releasing (see [known-issues.md](known-issues.md#dependencies)).
+Bat 11.0.1 upgrades `EFCore.BulkExtensions.SqlServer` from 10.0.1 to 11.0.0 to match EF Core 11. If your service pins this
+dependency directly, update its version too. Run the [SQL Server integration test](build-test-release.md#sql-server-integration-test)
+and verify any custom `BulkConfig` against your service's schema.
 Migrations: regenerate the model snapshot (`dotnet ef migrations add <Name>`) after upgrading the `dotnet-ef` tool to 11.
 
 ### Behavior fixes you may notice

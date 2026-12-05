@@ -2,6 +2,8 @@
 
 `src/AspNetCore/Bat.Di` · namespace `Bat.Di` · depends on Bat.Core, Autofac.Extensions.DependencyInjection, DryIoc.
 
+Bat 11.0.1 uses the stable `DryIoc.Microsoft.DependencyInjection` 8.0.0 adapter for .NET 11.
+
 Auto-registers classes that implement Bat.Core marker interfaces:
 
 | Container | Methods |

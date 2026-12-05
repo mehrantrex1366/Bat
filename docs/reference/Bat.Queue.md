@@ -14,6 +14,9 @@
 - `IRabbitConsumer` / `RabbitConsumer.Subscribe(Action<string, object> onMessage, queueName, exchangeName, routingKey,
   exchangeType = Direct, durable = true, autoDelete = false, consumerTag, arguments)` — declares `"{queue}_Queue"`
   and `"{exchange}_Exchange"`, binds, consumes with **autoAck = true** (messages are lost if the handler fails).
+  The queue is non-exclusive. RabbitMQ 4.3 and later reject `durable: false` with the default broker configuration.
+  Keep `durable: true` and use `autoDelete: true` if the queue should be deleted when its last consumer disconnects.
+  See [RabbitMQ queue durability](https://www.rabbitmq.com/docs/queues#durability).
   The handler receives the UTF-8 body and the `BasicDeliverEventArgs` and runs via `Task.Run`.
   `DisposeAsync` closes the channel and the connection (also when the connection was passed in).
 

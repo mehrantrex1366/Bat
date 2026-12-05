@@ -3,8 +3,8 @@
 `src/DataAccess/Bat.EntityFrameworkCore.Tools` · namespace `Bat.EntityFrameworkCore.Tools` · depends on Bat.Core,
 Bat.EntityFrameworkCore, EFCore.BulkExtensions.SqlServer.
 
-> Bat 11: EFCore.BulkExtensions has no EF Core 11 build yet, so 10.0.1 runs on EF Core 11 (not verified against SQL Server; see
-> [known issues](../known-issues.md#dependencies)). Verify bulk operations in your service before releasing on Bat 11.
+Bat 11.0.1 uses `EFCore.BulkExtensions.SqlServer` 11.0.0 for EF Core 11. A [SQL Server regression test](../build-test-release.md#sql-server-integration-test)
+exercises the bulk repository methods.
 
 - `EFBulkGenericRepo<TEntity>(DbContext) : IEFBulkGenericRepo<TEntity>` (transient): `BulkInsertAsync`, `BulkUpdateAsync`,
   `BulkInsertOrUpdateAsync`, `BulkDeleteAsync`, `BulkReadAsync` (all take `IList<T>`, optional `BulkConfig`).

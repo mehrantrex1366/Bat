@@ -45,9 +45,6 @@ or public API, or needs a decision from the owner. Fix them only with an explici
 - `Bat.SqlClrAssembly` has its own copy of `PersianDateTime` (old DST logic, old month-name bug).
 
 ## Dependencies
-- `EFCore.BulkExtensions.SqlServer` has no EF Core 11 build yet (latest 10.0.1). Bat 11 keeps 10.0.1 on top of EF Core 11: it compiles
-  and resolves (NuGet lower bounds), but the library uses EF Core internals and was **not** verified against SQL Server with EF Core 11.
-  Test `EFBulkGenericRepo` in a service before release and move to the EF 11 build of BulkExtensions as soon as it is published.
 - `AutoFixture.AutoMoq` 5 is still a release candidate; Bat.Test stays on 4.18.1. Prereleases (StackExchange.Redis 4 alpha,
   Microsoft.Data.SqlClient 8 preview, EPPlus 9 preview, RabbitMQ.Client 7.3 beta) are not used.
 
@@ -57,7 +54,6 @@ or public API, or needs a decision from the owner. Fix them only with an explici
 - `Bat.AspNetCore` uses `Microsoft.NET.Sdk.Web` and is an `Exe` with an empty public `Bat.AspNetCore.Mvc.Program.Main`
   (public type, so not removed). The package therefore also contains `Bat.AspNetCore.runtimeconfig.json` (harmless).
   Its `appsettings.json` is excluded from the package (`Pack="false"`).
-- `Bat.Di` depends on the prerelease `DryIoc.Microsoft.DependencyInjection 8.0.0-preview-04` → pack warning `NU5104`.
 
 ## Not reviewed in depth
 `Bat.Test` builders, Razor tag helpers, `BatSwaggerFileFilter` (compiled and read, no runtime test).
