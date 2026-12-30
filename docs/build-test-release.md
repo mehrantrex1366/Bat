@@ -21,8 +21,12 @@ MSBuild.exe Bat.sln /restore /m /p:Configuration=Release /p:GeneratePackageOnBui
 
 Single project: `dotnet build src/Core/Bat.Core/Bat.Core.csproj -c Release -p:GeneratePackageOnBuild=false`.
 
-Expected result: 0 warnings, 0 errors. There are no security pins at the moment (10.0.14 removed them: the parent packages
-now bring patched versions). Don't reference packages that the shared framework already contains: the SDK reports them
+Expected result: 0 warnings, 0 errors. Bat.AspNetCore, Bat.Dapper and Bat.EntityFrameworkCore explicitly require
+`Microsoft.Bcl.Cryptography` 11.0.1 for [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
+Deploy services on .NET 11.0.1 or a later .NET 11 patch. Keep the references until IdentityModel and SqlClient
+both require patched versions.
+
+Don't reference packages that the shared framework already contains: the SDK reports them
 as `NU1510` (11.0.0 removed `System.ComponentModel.Annotations` and `Microsoft.Extensions.Options` for that reason). If a new `NU1903` warning appears, pin the patched version in the "Security pins" section of
 `Directory.Packages.props` (see [runbook](../Specs/central-package-management/runbook.md)), and check
 `dotnet package list --project Bat.NoSql.slnf --vulnerable --include-transitive` after every upgrade.
@@ -68,13 +72,14 @@ It needs no network, database, Redis or RabbitMQ:
 
 Set `BAT_TEST_SQLSERVER` to a connection string for a test SQL Server instance, then run the same `dotnet test` command.
 The account needs permission to create and drop a database. `SqlServerBulkTests.cs` uses a uniquely named database and
-removes it after the test. It checks insert, update, upsert, read and delete through `EFBulkGenericRepo`. If the variable is
+removes it after the test. It checks insert, update, upsert, read and delete through `EFBulkGenericRepo`
+and verifies the inserted row with a parameterized Dapper query after the upsert. If the variable is
 unset, the test reports as skipped and all other tests run normally.
 The SQL Server telemetry test uses the same variable to check a command span and duration. Set `BAT_TEST_RABBITMQ`
 to an AMQP URI for a test broker to check publish/consume traces and duration metrics. That test declares a uniquely
 named auto-delete queue and exchange. Both telemetry tests report as skipped when their connection variable is unset.
 
-Other coverage gaps include the Redis provider/lock, HybridCache with a live Redis L2, Dapper against SQL Server,
+Other coverage gaps include the Redis provider/lock, HybridCache with a live Redis L2,
 SQL CLR deployment, tag helpers and `RedisHealthCheck` against live Redis.
 
 Public API compatibility: before a release, compare every package with the previous version using Microsoft ApiCompat
@@ -90,7 +95,7 @@ across two service providers, Redis health checks, and publish/consume with a du
 `src/Test/Bat.Test` is **not** a test project; it is a published helper library for consumers' unit tests.
 
 ## Versioning
-- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.1.0`).
+- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `11.1.1`).
 - Major = .NET major (11). Patch for fixes/perf, minor for new APIs.
 - Any change → bump the version there (it applies to **all** packages) + entry in `CHANGELOG.md`.
 

@@ -1,3 +1,4 @@
+using Bat.Dapper;
 using Bat.EntityFrameworkCore.Tools;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,11 @@ public class SqlServerBulkTests
             first.Name = "upserted existing";
             var second = new BulkRow { Id = 2, Name = "upserted new" };
             await repo.BulkInsertOrUpdateAsync([first, second], cancellationToken: ct);
+
+            await using var queryConnection = new SqlConnection(connectionString.ConnectionString);
+            var name = await queryConnection.ExecuteQuerySingleAsync<string>("SELECT Name FROM [Rows] WHERE Id = @Id", new { second.Id });
+            Assert.Equal("upserted new", name);
+
             var existing = new BulkRow { Id = first.Id };
             var inserted = new BulkRow { Id = second.Id };
             await repo.BulkReadAsync([existing, inserted], cancellationToken: ct);

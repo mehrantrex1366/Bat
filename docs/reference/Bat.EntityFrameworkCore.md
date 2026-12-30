@@ -1,6 +1,6 @@
 # Bat.EntityFrameworkCore
 
-`src/DataAccess/Bat.EntityFrameworkCore` · namespace `Bat.EntityFrameworkCore` · EF Core 10 + SqlServer · depends on Bat.Core.
+`src/DataAccess/Bat.EntityFrameworkCore` · namespace `Bat.EntityFrameworkCore` · EF Core 11 + SqlServer (Microsoft.Data.SqlClient 8) · depends on Bat.Core.
 Global usings include `System.Reflection` (so `PropertyInfo` is ambiguous with `Bat.Core.PropertyInfo` — fully qualify).
 
 ## BatDbContext (abstract, : DbContext, IBatDbContext)

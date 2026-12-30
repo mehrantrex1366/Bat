@@ -2,6 +2,21 @@
 
 All packages share one version. Newest first.
 
+## 11.1.1 ? Security and dependency updates (2026-12)
+
+- Bat.AspNetCore, Bat.Dapper and Bat.EntityFrameworkCore require Microsoft.Bcl.Cryptography 11.0.1
+  for [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg). Deploy services on .NET 11.0.1 or later in the 11.0 line.
+- Updated Dapper to 2.1.100, EPPlus to 8.7.4, RabbitMQ.Client to 7.3.1, StackExchange.Redis to 3.6.0,
+  Autofac.Extensions.DependencyInjection to 11.0.3 and Microsoft.AspNetCore.Http.Abstractions to 2.3.15.
+- Updated Microsoft.NET.Test.Sdk to 18.13.0, xunit.v3 to 4.0.4 and xunit.runner.visualstudio to 4.0.2.
+  The SQL Server integration test now reads the bulk upsert result with a parameterized Dapper query.
+
+### Behavior changes
+
+- Bat.Dapper and Bat.EntityFrameworkCore now both reference Microsoft.Data.SqlClient 8.0.0 directly.
+  Pool waits and login share the connection timeout budget. SqlClient 8 changes TCP defaults and drops
+  SQL Server 2005 support. See the [release notes](https://github.com/dotnet/SqlClient/releases/tag/v8.0.0).
+
 ## 11.1.0 — OpenTelemetry (2026-12)
 
 - Added opt-in OpenTelemetry registration to `Bat.AspNetCore` for HTTP and SQL Server traces and metrics, RabbitMQ traces,
