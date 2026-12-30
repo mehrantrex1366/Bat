@@ -2,6 +2,22 @@
 
 All packages share one version. Newest first.
 
+## 10.0.16 — Security and dependency updates (2026-12)
+
+- Bat.AspNetCore, Bat.Dapper and Bat.EntityFrameworkCore require Microsoft.Bcl.Cryptography 10.0.16
+  to fix [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) through IdentityModel and SqlClient.
+  Deploy consuming services on .NET 10.0.16 or a later .NET 10 servicing release.
+
+| Dependency | Previous | Updated |
+|---|---|---|
+| JwtBearer, EF Core, Microsoft.Extensions 10.0.x and System.Runtime.Caching | 10.0.15 | 10.0.16 |
+| Microsoft.AspNetCore.Http.Abstractions | 2.3.14 | 2.3.15 |
+| Autofac.Extensions.DependencyInjection | 11.0.2 | 11.0.3 |
+| EPPlus | 8.7.3 | 8.7.4 |
+| RabbitMQ.Client | 7.3.0 | 7.3.1 |
+| StackExchange.Redis | 3.5.0 | 3.6.0 |
+| Microsoft.NET.Test.Sdk | 18.12.0 | 18.13.0 |
+
 ## 10.0.15 — Dependency maintenance (2026-12)
 
 - Uses the stable .NET SDK 10.0.404. Regression tests run on xUnit v3 4.0.4 with Microsoft.Testing.Platform.

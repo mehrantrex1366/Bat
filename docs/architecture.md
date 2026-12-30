@@ -18,7 +18,7 @@ Bat.SqlClrAssembly (.NET Framework, standalone; contains its own copies of Persi
 Every package depends on **Bat.Core**. A change in Bat.Core ships to every consumer, which is why all packages share
 one version number (see [build-test-release.md](build-test-release.md)).
 
-## Third-party dependencies (as of 10.0.15)
+## Third-party dependencies (as of 10.0.16)
 
 Exact versions: `Directory.Packages.props`. Microsoft packages stay on the latest `10.0.x` servicing release (the 11.0 packages target .NET 11 or belong to its release train).
 

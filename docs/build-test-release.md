@@ -18,8 +18,8 @@ MSBuild.exe Bat.sln /restore /m /p:Configuration=Release /p:GeneratePackageOnBui
 
 Single project: `dotnet build src/Core/Bat.Core/Bat.Core.csproj -c Release -p:GeneratePackageOnBuild=false`.
 
-Expected result: 0 warnings, 0 errors. There are no security pins at the moment (10.0.14 removed them: the parent packages
-now bring patched versions). If a new `NU1903` warning appears, pin the patched version in the "Security pins" section of
+Expected result: 0 warnings, 0 errors. Bat 10.0.16 pins Microsoft.Bcl.Cryptography for IdentityModel and SqlClient.
+Keep the pin until both dependency paths require a patched version. If a new `NU1903` warning appears, pin the patched version in the "Security pins" section of
 `Directory.Packages.props` (see [runbook](../Specs/central-package-management/runbook.md)), and check
 `dotnet package list --project Bat.NoSql.slnf --vulnerable --include-transitive` after every upgrade.
 
@@ -62,7 +62,7 @@ change those parts and describe what you verified.
 `src/Test/Bat.Test` is **not** a test project; it is a published helper library for consumers' unit tests.
 
 ## Versioning
-- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `10.0.15`).
+- All packages share one version: `<Version>` in `src/Directory.Build.props` (currently `10.0.16`).
 - Major = .NET major (10). Patch for fixes/perf, minor for new APIs.
 - Any change → bump the version there (it applies to **all** packages) + entry in `CHANGELOG.md`.
 

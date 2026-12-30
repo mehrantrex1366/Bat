@@ -21,6 +21,8 @@ Mail : mehrannoruzi@gmail.com		</PackageReleaseNotes>
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+		<!-- Pinned: Microsoft.IdentityModel.Tokens allows versions affected by GHSA-jhxf-6qff-p2jg. -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" />
 		<PackageReference Include="Swashbuckle.AspNetCore" />
 	</ItemGroup>
 

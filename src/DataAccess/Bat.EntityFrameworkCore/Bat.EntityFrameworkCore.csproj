@@ -23,6 +23,8 @@ ForExample : Implementation Of Custom DbContext, DbContext Extension Method, DbS
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Data.SqlClient" />
+		<!-- Pinned: Microsoft.Data.SqlClient allows versions affected by GHSA-jhxf-6qff-p2jg. -->
+		<PackageReference Include="Microsoft.Bcl.Cryptography" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools">
